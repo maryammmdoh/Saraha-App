@@ -90,4 +90,37 @@
 
           Click your Web Application credential.
     
+    Uploading Files: 3 types of file storage:
+        1- Local Storage: where the files are stored on the server's file system. This is the simplest and most common method of file storage, but it can be limited by the server's storage capacity and may not be suitable for large files or high traffic applications.
+        To Upload photo locally in the server, we can use multer library, which is a middleware for handling multipart/form-data, which is primarily used for uploading files.
+        It makes it easy to handle file uploads in your Express applications. 
+        You can configure multer to specify the destination folder for uploaded files, set file size limits, and filter files based on their type. 
+        Once a file is uploaded, multer will add a `file` property to the request object, which contains information about the uploaded file, such as its original name, size, and path on the server. 
+        You can then use this information to process the file as needed, such as saving it to a database or serving it back to the client.
+
+        local storage can handle file with 
+        .single() for single file upload and 
+            Example: upload.single('photo') for single file upload with the field name 'photo' in the form data,
+        .array() for multiple files upload and 
+            Example: upload.array('photos', 5) for multiple files upload with the field name 'photos' in the form data and a maximum of 5 files,
+        .fields() for multiple fields with different file names in the same form.
+            Example: upload.fields([{ name: 'avatar', maxCount: 1 }, { name: 'gallery', maxCount: 8 }]) for multiple fields with different file names in the same form, where 'avatar' is the field name for a single file upload and 'gallery' is the field name for multiple files upload with a maximum of 8 files.
+        maxCount is used to limit the number of files that can be uploaded for a specific field, and it is optional. If not specified, there is no limit on the number of files that can be uploaded for that field.
+        
+
+        2- Cloud Storage: where the files are stored on a cloud storage service like Amazon S3, Google Cloud Storage, or Microsoft Azure Blob Storage. This method is more scalable and can handle large files and high traffic applications, but it may require additional setup and configuration.
+        To Upload photo to cloud storage, we can use the SDK provided by the cloud storage service, such as the AWS SDK for Amazon S3 or the Google Cloud Storage client library for Node.js. 
+        These libraries provide functions for uploading files to the cloud storage service, as well as managing and retrieving files from the storage.
+
+        3- Database Storage: where the files are stored directly in the database as binary data. This method can be convenient for small files and can simplify the application architecture, but it may not be suitable for large files or high traffic applications due to performance issues.
+        To Upload photo to database storage, we can use the database's binary data type to store the file data directly in the database. 
+        For example, in MongoDB, you can use the GridFS specification to store and retrieve large files in the database. 
+        This allows you to store files that exceed the maximum document size limit of MongoDB and provides efficient streaming of file data.
+
+        Mainly, the choice of file storage method depends on the specific requirements of your application, such as the expected file size, traffic volume, and scalability needs.
+    To install multer library, you can run the following command in your terminal:
+        npm install multer
+
+
+
 */
